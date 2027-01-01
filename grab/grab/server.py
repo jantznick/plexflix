@@ -113,7 +113,7 @@ def make_handler(store: JobStore):
 def main():
     settings = settings_from_env()
     store = JobStore(settings)
-    server = ThreadingHTTPServer(("0.0.0.0", settings["port"]), make_handler(store))
+    server = ThreadingHTTPServer((settings["bind"], settings["port"]), make_handler(store))
     server.daemon_threads = True
 
     def reaper():
@@ -122,7 +122,7 @@ def main():
             store.reap()
 
     threading.Thread(target=reaper, daemon=True).start()
-    print(f"[grab] listening on :{settings['port']}", flush=True)
+    print(f"[grab] listening on {settings['bind']}:{settings['port']}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

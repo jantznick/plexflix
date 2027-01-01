@@ -16,6 +16,8 @@ def settings_from_env(env: dict | None = None) -> dict:
     env = env if env is not None else os.environ
     return {
         "port": _int(env, "PORT", 8097),
+        # Address to listen on. 127.0.0.1 = this server only
+        "bind": env.get("BIND") or "0.0.0.0",
         "token": env.get("GRAB_TOKEN", "") or "",
         "nzbfinder_url": (env.get("NZBFINDER_URL") or "https://nzbfinder.ws").rstrip("/"),
         "nzbfinder_api_key": env.get("NZBFINDER_API_KEY", "") or "",

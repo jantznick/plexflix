@@ -14,6 +14,9 @@ services:
     environment:
       # Host networking: this must be free on the host. 8096/18096 are often taken.
       PORT: "8097"
+      # This server only: the Roku channel does not use Grab yet (grabUrl is empty).
+      # To turn Grab on for the TVs: set GRAB_TOKEN here and in PlexConfig.brs, then BIND "0.0.0.0".
+      BIND: "127.0.0.1"
       # Optional shared secret; same value as grabToken in PlexConfig.brs later
       GRAB_TOKEN: ""
 

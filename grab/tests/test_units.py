@@ -44,6 +44,8 @@ class SettingsTests(unittest.TestCase):
     def test_defaults(self):
         s = settings_from_env({})
         self.assertEqual(s["port"], 8097)
+        self.assertEqual(s["bind"], "0.0.0.0")
+        self.assertEqual(settings_from_env({"BIND": "127.0.0.1"})["bind"], "127.0.0.1")
         self.assertEqual(s["nzbget_priority"], 900)
         self.assertEqual(s["max_size_bytes"], 5 * 1024 * 1024 * 1024)
 
